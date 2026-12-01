@@ -1,0 +1,28 @@
+@startuml caso-uso-cancelar-consulta
+left to right direction
+skinparam backgroundColor white
+skinparam padding 4
+skinparam shadowing false
+skinparam usecase {
+    BackgroundColor #F5F9FF
+    BorderColor #2C3E50
+    ArrowColor #2C3E50
+}
+skinparam actor {
+    BackgroundColor #FFFFFF
+    BorderColor #2C3E50
+}
+
+actor Recepcionista as REC
+
+usecase "Cancelar consulta" as UC2
+usecase "Recusar cancelamento de consulta\njá realizada ou já cancelada" as EXT1
+
+REC --> UC2
+EXT1 .> UC2 : <<extend>>
+
+note right of EXT1
+  Fluxo alternativo A1 (RN04)
+end note
+
+@enduml

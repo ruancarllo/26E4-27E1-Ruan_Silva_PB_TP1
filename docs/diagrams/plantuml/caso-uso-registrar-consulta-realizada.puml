@@ -1,0 +1,31 @@
+@startuml caso-uso-registrar-consulta-realizada
+left to right direction
+skinparam backgroundColor white
+skinparam padding 4
+skinparam shadowing false
+skinparam usecase {
+    BackgroundColor #F5F9FF
+    BorderColor #2C3E50
+    ArrowColor #2C3E50
+}
+skinparam actor {
+    BackgroundColor #FFFFFF
+    BorderColor #2C3E50
+}
+
+actor "Veterinário" as VET
+
+usecase "Registrar consulta\ncomo realizada" as UC3
+usecase "Consultar agenda do dia" as UC_AGENDA
+usecase "Recusar registro de consulta\nnão agendada ou de outro veterinário" as EXT1
+
+VET --> UC3
+VET --> UC_AGENDA
+UC3 ..> UC_AGENDA : <<include>>
+EXT1 .> UC3 : <<extend>>
+
+note right of EXT1
+  Fluxo alternativo A1 (RN05)
+end note
+
+@enduml

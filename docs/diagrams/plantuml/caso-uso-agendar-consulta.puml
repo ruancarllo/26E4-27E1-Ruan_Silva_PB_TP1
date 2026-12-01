@@ -1,0 +1,34 @@
+@startuml caso-uso-agendar-consulta
+left to right direction
+skinparam backgroundColor white
+skinparam padding 4
+skinparam shadowing false
+skinparam usecase {
+    BackgroundColor #F5F9FF
+    BorderColor #2C3E50
+    ArrowColor #2C3E50
+}
+skinparam actor {
+    BackgroundColor #FFFFFF
+    BorderColor #2C3E50
+}
+
+actor Recepcionista as REC
+
+usecase "Agendar consulta" as UC1
+usecase "Recusar agendamento fora\ndo expediente ou com data passada" as EXT1
+usecase "Recusar agendamento por\nconflito de horário do veterinário" as EXT2
+
+REC --> UC1
+EXT1 .> UC1 : <<extend>>
+EXT2 .> UC1 : <<extend>>
+
+note right of EXT1
+  Fluxo alternativo A1 (RN01, RN03)
+end note
+
+note right of EXT2
+  Fluxo alternativo A2 (RN02)
+end note
+
+@enduml

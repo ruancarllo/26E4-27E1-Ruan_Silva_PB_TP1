@@ -1,0 +1,37 @@
+@startuml visao-geral-casos-de-uso
+left to right direction
+skinparam backgroundColor white
+skinparam padding 4
+skinparam shadowing false
+skinparam usecase {
+    BackgroundColor #F5F9FF
+    BorderColor #2C3E50
+    ArrowColor #2C3E50
+}
+skinparam actor {
+    BackgroundColor #FFFFFF
+    BorderColor #2C3E50
+}
+
+actor Recepcionista as REC
+actor "Veterinário" as VET
+
+rectangle "Sistema de Agendamento VidaPet" {
+    usecase "Cadastrar animal" as UC_CAD_ANIMAL
+    usecase "Cadastrar veterinário" as UC_CAD_VET
+    usecase "Agendar consulta" as UC_AGENDAR
+    usecase "Cancelar consulta" as UC_CANCELAR
+    usecase "Consultar agenda do dia" as UC_AGENDA_DIA
+    usecase "Registrar consulta como realizada" as UC_REGISTRAR
+}
+
+REC --> UC_CAD_ANIMAL
+REC --> UC_CAD_VET
+REC --> UC_AGENDAR
+REC --> UC_CANCELAR
+VET --> UC_AGENDA_DIA
+VET --> UC_REGISTRAR
+
+UC_REGISTRAR ..> UC_AGENDA_DIA : <<include>>
+
+@enduml
